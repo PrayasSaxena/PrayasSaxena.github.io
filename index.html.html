@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prayas Saxena — RPA Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --bg: #F4F6FB;
+  --bg-alt: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --primary: #1B3A6B;
+  --accent: #0070C0;
+  --accent-light: #E8F2FC;
+  --accent-glow: rgba(0,112,192,0.15);
+  --text: #111827;
+  --text-muted: #5A6A85;
+  --border: #D9E3F0;
+  --shadow: 0 4px 24px rgba(27,58,107,0.10);
+  --shadow-hover: 0 12px 40px rgba(0,112,192,0.18);
+  --nav-bg: rgba(244,246,251,0.92);
+  --badge-bg: #E8F2FC;
+  --badge-text: #0070C0;
+  --progress-bg: #D9E3F0;
+  --timeline-line: #D9E3F0;
+  --stat-bg: linear-gradient(135deg, #1B3A6B 0%, #0070C0 100%);
+  --footer-bg: #1B3A6B;
+  --footer-text: #E8EDF2;
+  --transition: 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0D1B2A;
+  --bg-alt: #121F30;
+  --bg-card: #1A2535;
+  --primary: #4A9EDB;
+  --accent: #4A9EDB;
+  --accent-light: #1A2A3A;
+  --accent-glow: rgba(74,158,219,0.18);
+  --text: #E8EDF2;
+  --text-muted: #8DA8C4;
+  --border: #243447;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-hover: 0 12px 40px rgba(74,158,219,0.22);
+  --nav-bg: rgba(13,27,42,0.95);
+  --badge-bg: #1A2A3A;
+  --badge-text: #4A9EDB;
+  --progress-bg: #243447;
+  --timeline-line: #243447;
+  --stat-bg: linear-gradient(135deg, #1A2A3A 0%, #243D5A 100%);
+  --footer-bg: #060E17;
+  --footer-text: #8DA8C4;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Sora', sans-serif;
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; }
+
+section { padding: 100px 0; }
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 16px;
+  transition: color var(--transition);
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   FADE IN ANIMATIONS
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+.fade-up.delay-5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+#navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.nav-logo {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+  transition: color var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn-download-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 50px;
+  transition: background var(--transition), transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.btn-download-nav:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.theme-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover { transform: scale(1.1); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px 24px;
+  gap: 4px;
+  transition: background var(--transition);
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+}
+
+[data-theme="dark"] .hero-bg-blob { opacity: 0.1; }
+
+.blob-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #0070C0, transparent);
+  top: -150px; left: -100px;
+}
+
+.blob-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #1B3A6B, transparent);
+  bottom: -100px; right: -50px;
+}
+
+/* Grid pattern */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,112,192,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,112,192,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+[data-theme="dark"] .hero-grid {
+  background-image:
+    linear-gradient(rgba(74,158,219,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,158,219,0.06) 1px, transparent 1px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.hero-badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-name {
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.0;
+  margin-bottom: 16px;
+  transition: color var(--transition);
+}
+
+.hero-name span {
+  color: var(--accent);
+}
+
+.hero-typing-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-height: 40px;
+}
+
+.hero-role-prefix {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-family: 'Sora', sans-serif;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+#typing-text {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 600px;
+  margin-bottom: 40px;
+  transition: color var(--transition);
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 50px;
+  animation: hero-pulse 2.8s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s, background var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-hero-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 28px var(--accent-glow);
+  animation: none;
+}
+
+@keyframes hero-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 50px;
+  transition: border-color var(--transition), color var(--transition), background var(--transition), transform 0.2s;
+}
+
+.btn-hero-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.03);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  animation: bounce-down 2s infinite;
+}
+
+.hero-scroll-hint i { font-size: 0.9rem; }
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about { background: var(--bg-alt); transition: background var(--transition); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.about-left {}
+
+.about-avatar-wrap {
+  width: 240px; height: 240px;
+  border-radius: 28px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  position: relative;
+  background: var(--accent-light);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.avatar-initials {
+  font-family: 'Sora', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.avatar-badge {
+  position: absolute;
+  bottom: 12px; right: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.about-company-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.about-company-tag strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about-company-tag i { color: var(--accent); }
+
+.about-right {}
+
+.about-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  transition: color var(--transition);
+}
+
+.about-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--stat-bg);
+  border-radius: 16px;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+
+.stat-number {
+  font-family: 'Sora', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+[data-theme="dark"] .stat-number { color: var(--text); }
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+}
+
+[data-theme="dark"] .stat-label { color: var(--text-muted); }
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+#skills { background: var(--bg); transition: background var(--transition); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 64px;
+  margin-top: 60px;
+}
+
+.skill-group-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+
+.skill-item {
+  margin-bottom: 18px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.skill-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.skill-pct {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.skill-bar-bg {
+  height: 6px;
+  background: var(--progress-bg);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: background var(--transition);
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #38B6FF);
+  border-radius: 50px;
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.skill-tags-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.skill-tag {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 50px;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+/* ============================================================
+   EXPERIENCE (Timeline)
+   ============================================================ */
+#experience { background: var(--bg-alt); transition: background var(--transition); }
+
+.timeline {
+  position: relative;
+  margin-top: 60px;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--timeline-line);
+  transition: background var(--transition);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -40px; top: 6px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-alt);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  transition: background var(--transition), border-color var(--transition);
+  z-index: 1;
+}
+
+.timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  transition: background var(--transition), border-color var(--transition), box-shadow 0.25s, transform 0.25s;
+}
+
+.timeline-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateX(4px);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.timeline-company {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 4px;
+  transition: color var(--transition);
+}
+
+.timeline-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.timeline-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.timeline-meta i { font-size: 0.75rem; }
+
+.timeline-badge {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.timeline-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-points li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  transition: color var(--transition);
+}
+
+.timeline-points li::before {
+  content: '▸';
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.75rem;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+#projects { background: var(--bg); transition: background var(--transition); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background var(--transition), border-color var(--transition), transform 0.28s cubic-bezier(0.4,0,0.2,1), box-shadow 0.28s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #38B6FF);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  color: var(--accent);
+  transition: background var(--transition), color var(--transition);
+}
+
+.project-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.project-client {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: -10px;
+  transition: color var(--transition);
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+  transition: color var(--transition);
+}
+
+.project-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.metric-pill {
+  background: linear-gradient(135deg, var(--accent), #38B6FF);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-tag {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 50px;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.project-period {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   CERTIFICATIONS
+   ============================================================ */
+#certifications { background: var(--bg-alt); transition: background var(--transition); }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: background var(--transition), border-color var(--transition), box-shadow 0.25s, transform 0.25s;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.cert-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), #38B6FF);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cert-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.35;
+  transition: color var(--transition);
+}
+
+.cert-issuer {
+  font-size: 0.83rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+
+.cert-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cert-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.cert-meta i { font-size: 0.72rem; color: var(--accent); }
+
+.cert-id {
+  margin-top: 8px;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  font-family: monospace;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   EDUCATION
+   ============================================================ */
+#education { background: var(--bg); transition: background var(--transition); }
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: background var(--transition), border-color var(--transition), box-shadow 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.edu-level {
+  font-size: 0.7rem;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+
+.edu-degree {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.35;
+  transition: color var(--transition);
+}
+
+.edu-school {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  transition: color var(--transition);
+}
+
+.edu-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edu-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.edu-meta-item i { font-size: 0.75rem; color: var(--accent); }
+
+.edu-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-top: 12px;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact { background: var(--bg-alt); transition: background var(--transition); }
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.contact-tagline {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+
+.contact-tagline span { color: var(--accent); }
+
+.contact-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  transition: color var(--transition);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.22s, box-shadow 0.22s;
+}
+
+.contact-link:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.contact-link .cl-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition);
+}
+
+.contact-link .cl-text { flex: 1; }
+.contact-link .cl-label { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 1px; }
+.contact-link .cl-value { font-size: 0.88rem; font-weight: 600; }
+
+.contact-link .cl-arrow {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  transition: color var(--transition), transform 0.22s;
+}
+
+.contact-link:hover .cl-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--footer-bg);
+  padding: 36px 0;
+  transition: background var(--transition);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.footer-logo span { color: #4A9EDB; }
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--footer-text);
+  opacity: 0.7;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--footer-text);
+  opacity: 0.6;
+  font-size: 1rem;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.footer-links a:hover { opacity: 1; color: #4A9EDB; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-avatar-wrap { width: 180px; height: 180px; }
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid { gap: 32px 48px; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .nav-links { display: none; }
+  .btn-download-nav { display: none; }
+  .hamburger { display: flex; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-cta-group { flex-direction: column; align-items: flex-start; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Prayas<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <a href="Saxena_Prayas_07_04_2026.pdf" download="Prayas_Saxena_Resume.pdf" class="btn-download-nav">
+          <i class="fa-solid fa-download"></i> Resume
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="Saxena_Prayas_07_04_2026.pdf" download="Prayas_Saxena_Resume.pdf" style="color:var(--accent);margin-top:8px;">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-bg-blob blob-1"></div>
+    <div class="hero-bg-blob blob-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">Prayas<br/><span>Saxena</span></h1>
+      <div class="hero-typing-wrap">
+        <span class="hero-role-prefix">I'm a</span>
+        <span id="typing-text"></span><span class="cursor"></span>
+      </div>
+      <p class="hero-bio">
+        RPA Developer with <strong>3+ years</strong> of experience in <strong>Automation Anywhere 360</strong>, specialising in Citrix automation, OCR-based solutions, bot lifecycle management, and enterprise deployment. Currently at <strong>Wipro Technologies</strong>.
+      </p>
+      <div class="hero-cta-group">
+        <a href="Saxena_Prayas_07_04_2026.pdf" download="Prayas_Saxena_Resume.pdf" class="btn-hero-primary">
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+        <a href="#contact" class="btn-hero-secondary">
+          <i class="fa-solid fa-envelope"></i> Get in Touch
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="about-avatar-wrap">
+          <span class="avatar-initials">PS</span>
+          <span class="avatar-badge">RPA Dev</span>
+        </div>
+        <div class="about-company-tag">
+          <i class="fa-solid fa-building"></i>
+          <div>
+            <div style="font-size:0.72rem;color:var(--text-muted);transition:color var(--transition);">Currently at</div>
+            <strong>Wipro Technologies</strong>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="fade-up">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Building Bots That<br/>Drive Real Impact</h2>
+          <p class="about-text">
+            I'm an RPA Developer specialising in <strong>Automation Anywhere 360</strong>, with a focus on designing intelligent automation solutions that reduce manual effort and improve operational efficiency across Finance and HR domains.<br/><br/>
+            From <strong>Citrix-based automation</strong> using OCR and image recognition, to managing full bot lifecycles as an <strong>RPA Admin</strong>, I bring end-to-end ownership to every project. Delivered 5+ production bots with measurable impact — up to <strong>30% reduction in manual intervention</strong> and <strong>25% faster turnaround times</strong>.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card fade-up delay-1">
+            <div class="stat-number" data-target="5" data-suffix="+">0+</div>
+            <div class="stat-label">Bots Delivered</div>
+          </div>
+          <div class="stat-card fade-up delay-2">
+            <div class="stat-number" data-target="30" data-suffix="%">0%</div>
+            <div class="stat-label">Manual Effort Reduced</div>
+          </div>
+          <div class="stat-card fade-up delay-3">
+            <div class="stat-number" data-target="3" data-suffix="+">0+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card fade-up delay-4">
+            <div class="stat-number" data-target="2" data-suffix="">0</div>
+            <div class="stat-label">Active Certifications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section id="skills">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="fade-up">
+      <span class="section-label">Technical Skills</span>
+      <h2 class="section-title">Expertise & Tools</h2>
+      <p class="section-subtitle">Core technologies and platforms I work with daily.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="fade-up delay-1">
+        <div class="skill-group-title">RPA & Automation</div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Automation Anywhere 360</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Citrix Automation</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">OCR & Image Recognition</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Bot Deployment & Migration</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Control Room Administration</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="85"></div></div>
+        </div>
+      </div>
+      <div class="fade-up delay-2">
+        <div class="skill-group-title">Programming & Databases</div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Python</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">SQL / SQL Server</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">C# / .NET</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Angular</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="65"></div></div>
+        </div>
+        <div class="skill-group-title" style="margin-top:24px;">Additional Tools</div>
+        <div class="skill-tags-grid">
+          <span class="skill-tag">Microsoft Access</span>
+          <span class="skill-tag">Bot Lifecycle Mgmt</span>
+          <span class="skill-tag">Fusion Applications</span>
+          <span class="skill-tag">RPA Admin</span>
+          <span class="skill-tag">Configuration-Driven Dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE
+     ============================================================ -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">Work History</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">Building automation solutions across enterprise environments.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item fade-up delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-title">Project Engineer – RPA Developer</div>
+              <div class="timeline-company">Wipro Technologies</div>
+            </div>
+            <span class="timeline-badge">Current</span>
+          </div>
+          <div class="timeline-meta">
+            <span><i class="fa-regular fa-calendar"></i> March 2023 – Present</span>
+            <span><i class="fa-solid fa-location-dot"></i> Noida, India</span>
+          </div>
+          <ul class="timeline-points">
+            <li>Developed and deployed EPF Process Bot & SC Origination Bot for Insignia Financials, automating complex financial workflows end-to-end.</li>
+            <li>Automated Citrix-based applications using OCR and image recognition, reducing manual intervention by <strong>30%</strong>.</li>
+            <li>Served as Automation Anywhere Admin and RPA Admin, managing bot environments, Control Room, and deployment pipelines.</li>
+            <li>Worked at <strong>Alight Solutions</strong> (Jan 2024 – June 2024) developing production-grade bots with Automation Anywhere, including a data cleanup bot across multiple drives.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-title">Full Stack Developer Intern</div>
+              <div class="timeline-company">Wipro Pvt Ltd (Velocity Program)</div>
+            </div>
+            <span class="timeline-badge" style="background:var(--bg);color:var(--text-muted);">Internship</span>
+          </div>
+          <div class="timeline-meta">
+            <span><i class="fa-regular fa-calendar"></i> April 2022 – July 2022</span>
+            <span><i class="fa-solid fa-graduation-cap"></i> Wipro Velocity Program</span>
+          </div>
+          <ul class="timeline-points">
+            <li>Built a prototype E-Healthcare web application as part of the Wipro Velocity Program using <strong>.NET</strong> and <strong>Angular</strong>.</li>
+            <li>Gained hands-on experience in full-stack development, REST APIs, and agile delivery under Wipro's structured internship framework.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+     ============================================================ -->
+<section id="projects">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Automation solutions delivering measurable business outcomes.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up delay-1">
+        <div class="project-icon"><i class="fa-solid fa-file-contract"></i></div>
+        <div>
+          <div class="project-name">SC Origination Bot</div>
+          <div class="project-client">Insignia Financials</div>
+        </div>
+        <p class="project-desc">Automated client onboarding across 3 origination channels. Implements compliance validation: name, address, DOB, age checks (exceptions for &lt;16 or &gt;75), and bank detail verification.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><span class="metric-pill">−25%</span> Processing Time</div>
+          <div class="project-metric"><span class="metric-pill">−20%</span> Manual Intervention</div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Automation Anywhere</span>
+          <span class="stack-tag">OCR</span>
+          <span class="stack-tag">Compliance Rules</span>
+        </div>
+        <div class="project-period"><i class="fa-regular fa-calendar"></i> Aug 2024 – Dec 2024</div>
+      </div>
+
+      <div class="project-card fade-up delay-2">
+        <div class="project-icon"><i class="fa-solid fa-file-invoice"></i></div>
+        <div>
+          <div class="project-name">EPF Process Bot</div>
+          <div class="project-client">Insignia Financials</div>
+        </div>
+        <p class="project-desc">Automated fetching and splitting of EPF files from Fusion Applications. Configuration-driven business rules engine for intelligent file segregation and routing.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><span class="metric-pill">+20%</span> Turnaround Time</div>
+          <div class="project-metric"><span class="metric-pill">Config-Driven</span> Business Rules</div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Automation Anywhere</span>
+          <span class="stack-tag">Fusion Applications</span>
+          <span class="stack-tag">SQL</span>
+        </div>
+        <div class="project-period"><i class="fa-regular fa-calendar"></i> Jan 2024 – Jun 2024</div>
+      </div>
+
+      <div class="project-card fade-up delay-3">
+        <div class="project-icon"><i class="fa-solid fa-broom"></i></div>
+        <div>
+          <div class="project-name">Clean Up Bot</div>
+          <div class="project-client">Alight Solutions</div>
+        </div>
+        <p class="project-desc">Automated data cleanup across multiple network drives by date range and file extension. Supports scheduled runs with configurable retention policies for operational efficiency.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><span class="metric-pill">Significant</span> Effort Saved</div>
+          <div class="project-metric"><span class="metric-pill">Multi-Drive</span> Coverage</div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Automation Anywhere</span>
+          <span class="stack-tag">File System</span>
+          <span class="stack-tag">Scheduling</span>
+        </div>
+        <div class="project-period"><i class="fa-regular fa-calendar"></i> Jan 2024 – Jun 2024</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CERTIFICATIONS
+     ============================================================ -->
+<section id="certifications">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">Certifications</span>
+      <h2 class="section-title">Professional Credentials</h2>
+      <p class="section-subtitle">Verified expertise in automation platforms and emerging AI-driven workflows.</p>
+    </div>
+    <div class="certs-grid">
+
+      <div class="cert-card fade-up delay-1">
+        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div>
+          <div class="cert-name">Essentials Automation Certification</div>
+          <div class="cert-issuer">Automation Anywhere</div>
+          <div class="cert-meta">
+            <span><i class="fa-regular fa-calendar"></i> Jan 2026 – Jan 2028</span>
+            <span><i class="fa-solid fa-check-circle"></i> Active</span>
+          </div>
+          <div class="cert-id">Credential ID: 171044715</div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up delay-2">
+        <div class="cert-icon"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <div class="cert-name">Agentic Process Automation Developer Masterclass</div>
+          <div class="cert-issuer">Automation Anywhere</div>
+          <div class="cert-meta">
+            <span><i class="fa-regular fa-calendar"></i> Jan 2026 – Present</span>
+            <span><i class="fa-solid fa-check-circle"></i> Active</span>
+          </div>
+          <div class="cert-id">Credential ID: 172259558</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION
+     ============================================================ -->
+<section id="education">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">Education</span>
+      <h2 class="section-title">Academic Background</h2>
+    </div>
+    <div class="edu-grid">
+
+      <div class="edu-card fade-up delay-1">
+        <div class="edu-level">B.Tech</div>
+        <div class="edu-degree">Computer Science & Engineering</div>
+        <div class="edu-school">SRMS CET, Bareilly</div>
+        <div class="edu-meta">
+          <div class="edu-meta-item"><i class="fa-regular fa-calendar"></i> 2018 – 2022</div>
+        </div>
+        <span class="edu-grade"><i class="fa-solid fa-star"></i> CGPA: 7.30 / 10</span>
+      </div>
+
+      <div class="edu-card fade-up delay-2">
+        <div class="edu-level">Class XII · CBSE</div>
+        <div class="edu-degree">Higher Secondary</div>
+        <div class="edu-school">B.B.L. Public School, Bareilly</div>
+        <div class="edu-meta">
+          <div class="edu-meta-item"><i class="fa-regular fa-calendar"></i> 2018</div>
+        </div>
+        <span class="edu-grade"><i class="fa-solid fa-star"></i> 71.8%</span>
+      </div>
+
+      <div class="edu-card fade-up delay-3">
+        <div class="edu-level">Class X · CBSE</div>
+        <div class="edu-degree">Secondary</div>
+        <div class="edu-school">B.B.L. Public School, Bareilly</div>
+        <div class="edu-meta">
+          <div class="edu-meta-item"><i class="fa-regular fa-calendar"></i> 2016</div>
+        </div>
+        <span class="edu-grade"><i class="fa-solid fa-star"></i> CGPA: 8.60 / 10</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="fade-up">
+        <span class="section-label">Contact</span>
+        <h2 class="contact-tagline">Let's Build Something<br/><span>Automated</span></h2>
+        <p class="contact-sub">Open to new opportunities, collaborations, and interesting automation challenges. Let's connect!</p>
+        <a href="Saxena_Prayas_07_04_2026.pdf" download="Prayas_Saxena_Resume.pdf" class="btn-hero-primary" style="display:inline-flex;">
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+      </div>
+      <div class="contact-links fade-up delay-2">
+        <a href="mailto:prayassaxena2108@gmail.com" class="contact-link">
+          <div class="cl-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="cl-text">
+            <div class="cl-label">Email</div>
+            <div class="cl-value">prayassaxena2108@gmail.com</div>
+          </div>
+          <i class="fa-solid fa-arrow-right cl-arrow"></i>
+        </a>
+        <a href="tel:+917830134208" class="contact-link">
+          <div class="cl-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="cl-text">
+            <div class="cl-label">Phone</div>
+            <div class="cl-value">+91 7830134208</div>
+          </div>
+          <i class="fa-solid fa-arrow-right cl-arrow"></i>
+        </a>
+        <a href="https://linkedin.com/in/prayas-saxena" target="_blank" rel="noopener" class="contact-link">
+          <div class="cl-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div class="cl-text">
+            <div class="cl-label">LinkedIn</div>
+            <div class="cl-value">linkedin.com/in/prayas-saxena</div>
+          </div>
+          <i class="fa-solid fa-arrow-right cl-arrow"></i>
+        </a>
+        <a href="https://github.com/PrayasSaxena" target="_blank" rel="noopener" class="contact-link">
+          <div class="cl-icon"><i class="fa-brands fa-github"></i></div>
+          <div class="cl-text">
+            <div class="cl-label">GitHub</div>
+            <div class="cl-value">github.com/PrayasSaxena</div>
+          </div>
+          <i class="fa-solid fa-arrow-right cl-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Prayas<span>.</span></div>
+      <p class="footer-copy">© 2025 Prayas Saxena. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="mailto:prayassaxena2108@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://linkedin.com/in/prayas-saxena" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/PrayasSaxena" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---- THEME ---- */
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const init = stored || sys;
+  html.setAttribute('data-theme', init);
+  toggle.textContent = init === 'dark' ? '☀️' : '🌙';
+  toggle.addEventListener('click', () => {
+    const cur = html.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+})();
+
+/* ---- HAMBURGER ---- */
+(function() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      btn.classList.remove('open');
+      menu.classList.remove('open');
+    });
+  });
+})();
+
+/* ---- NAVBAR SCROLL + ACTIVE LINKS ---- */
+(function() {
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a[href^="#"]');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+})();
+
+/* ---- TYPING ANIMATION ---- */
+(function() {
+  const el = document.getElementById('typing-text');
+  const phrases = ['RPA Developer', 'Automation Anywhere Expert', 'Bot Lifecycle Engineer'];
+  let pi = 0, ci = 0, deleting = false;
+  function tick() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(tick, 2000); return; }
+    } else {
+      el.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(tick, deleting ? 55 : 90);
+  }
+  tick();
+})();
+
+/* ---- INTERSECTION OBSERVER ---- */
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Skill bars
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        // Stat counters
+        e.target.querySelectorAll('.stat-number[data-target]').forEach(num => {
+          if (num.dataset.counted) return;
+          num.dataset.counted = true;
+          const target = parseInt(num.dataset.target);
+          const suffix = num.dataset.suffix || '';
+          let start = 0;
+          const dur = 1400;
+          const step = 16;
+          const inc = target / (dur / step);
+          const timer = setInterval(() => {
+            start = Math.min(start + inc, target);
+            num.textContent = Math.floor(start) + suffix;
+            if (start >= target) clearInterval(timer);
+          }, step);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up, .stat-card').forEach(el => observer.observe(el));
+
+  // Also observe skill bars section separately
+  document.querySelectorAll('.skills-grid').forEach(el => observer.observe(el));
+})();
+</script>
+</body>
+</html>
